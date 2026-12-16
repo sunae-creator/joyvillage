@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025회계연도 비영리단체 손익계산서(운영성과표) 보고서</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', '"Inter"', 'sans-serif'],
+                        en: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F2544',
+                            light: '#1B3B6B',
+                            dark: '#09172B',
+                            tint: '#EBF0F7',
+                        },
+                        pink: {
+                            DEFAULT: '#E84A7F',
+                            hover: '#D1366A',
+                            tint: '#FDF0F4',
+                        },
+                        surface: {
+                            DEFAULT: '#F7F9FC',
+                            card: '#FFFFFF',
+                            border: '#DCE3EE',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #FFFFFF !important; }
+            .print-clean { box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
+        }
+    </style>
+</head>
+<body class="bg-surface text-navy font-sans antialiased selection:bg-pink selection:text-white">
+
+    <!-- 상단 공시 헤더 -->
+    <header class="bg-navy text-white border-b-4 border-pink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink text-white text-xs font-extrabold tracking-wider mb-3">
+                        <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                        <span>NONPROFIT FINANCIAL STATEMENT · 운영성과표 공시</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+                        비영리단체 손익계산서 (운영성과표) 보고서
+                    </h1>
+                    <p class="text-sm sm:text-base text-white/80 font-medium mt-2">
+                        회계기간: 2025. 01. 01. ~ 2025. 12. 31. | 비영리조직 회계기준 준거 | 인터랙티브 분석 뷰 제공
+                    </p>
+                </div>
+
+                <!-- 단위 전환 & 인쇄 액션 -->
+                <div class="no-print flex flex-wrap items-center gap-3">
+                    <div class="inline-flex rounded-xl bg-navy-dark p-1 border border-white/15" role="group" aria-label="금액 단위 선택">
+                        <button type="button" id="btn-unit-won" onclick="switchUnit('won')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-pink text-white transition-colors">
+                            원 단위
+                        </button>
+                        <button type="button" id="btn-unit-man" onclick="switchUnit('man')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold text-white/80 hover:text-white transition-colors">
+                            만원 단위
+                        </button>
+                    </div>
+                    <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-navy hover:bg-navy-tint font-extrabold text-xs sm:text-sm transition-colors">
+                        <i data-lucide="printer" class="w-4 h-4 text-pink"></i>
+                        <span>보고서 인쇄 / PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+
+        <!-- 1. 핵심 재무 KPI 4종 카드 -->
+        <section aria-label="핵심 재무 요약">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- 총 사업수입 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-surface-border print-clean">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-extrabold text-navy/75">총 사업수입 (당기)</span>
+                        <span class="w-10 h-10 rounded-2xl bg-navy-tint text-navy flex items-center justify-center">
+                            <i data-lucide="trending-up" class="w-5 h-5"></i>
+                        </span>
+                    </div>
+                    <div class="font-en text-2xl sm:text-3xl font-black text-navy tabular-nums mb-2 money-val" data-won="845200000">
+                        845,200,000원
+                    </div>
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-pink">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        <span>전기 대비 +8.64% (+67,200,000원)</span>
+                    </div>
+                </div>
+
+                <!-- 총 사업비용 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-surface-border print-clean">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-extrabold text-navy/75">총 사업비용 (당기)</span>
+                        <span class="w-10 h-10 rounded-2xl bg-pink-tint text-pink flex items-center justify-center">
+                            <i data-lucide="wallet" class="w-5 h-5"></i>
+                        </span>
+                    </div>
+                    <div class="font-en text-2xl sm:text-3xl font-black text-navy tabular-nums mb-2 money-val" data-won="812450000">
+                        812,450,000원
+                    </div>
+                    <div class="text-xs font-bold text-navy/70">
+                        목적사업비 669,450,000원 + 일반관리비 143,000,000원
+                    </div>
+                </div>
+
+                <!-- 당기운영차액 -->
+                <div class="bg-navy text-white rounded-3xl p-6 border-2 border-navy print-clean">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-extrabold text-white/80">당기운영차액 (순수익)</span>
+                        <span class="w-10 h-10 rounded-2xl bg-pink text-white flex items-center justify-center">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        </span>
+                    </div>
+                    <div class="font-en text-2xl sm:text-3xl font-black text-white tabular-nums mb-2 money-val" data-won="32750000" data-signed="true">
+                        +32,750,000원
+                    </div>
+                    <div class="text-xs font-bold text-pink">
+                        전기 운영차액(+12,200,000원) 대비 +168.4%
+                    </div>
+                </div>
+
+                <!-- 목적사업비 집행률 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-surface-border print-clean">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-extrabold text-navy/75">목적사업비 집행 비율</span>
+                        <span class="w-10 h-10 rounded-2xl bg-navy-tint text-navy flex items-center justify-center">
+                            <i data-lucide="pie-chart" class="w-5 h-5 text-pink"></i>
+                        </span>
+                    </div>
+                    <div class="font-en text-2xl sm:text-3xl font-black text-pink tabular-nums mb-2">
+                        82.4%
+                    </div>
+                    <div class="text-xs font-bold text-navy/70">
+                        공익 목적사업 직접 투입 비율 (권장 기준 상회)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 인터랙티브 차트 섹션 (전년/당기 비교 바차트 + 비용/수입 도넛차트) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- 좌측: 당기 vs 전기 비교 차트 (필터 연동) -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border-2 border-surface-border print-clean">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="font-en text-xs font-extrabold tracking-widest text-pink uppercase">PERIOD COMPARISON</span>
+                        <h2 class="text-xl font-black text-navy mt-0.5">주요 계정 당기 vs 전기 비교</h2>
+                    </div>
+                    <div class="no-print inline-flex rounded-xl bg-surface p-1 border border-surface-border">
+                        <button type="button" id="chart-filter-all" onclick="updateComparisonChart('all')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-navy text-white transition-colors">전체</button>
+                        <button type="button" id="chart-filter-income" onclick="updateComparisonChart('income')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-navy hover:bg-navy-tint transition-colors">수익항목</button>
+                        <button type="button" id="chart-filter-expense" onclick="updateComparisonChart('expense')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-navy hover:bg-navy-tint transition-colors">비용항목</button>
+                    </div>
+                </div>
+                <div class="h-72 w-full">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 우측: 비용 구조 도넛 차트 & 클릭 상세 인사이트 -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border-2 border-surface-border print-clean flex flex-col justify-between">
+                <div>
+                    <span class="font-en text-xs font-extrabold tracking-widest text-pink uppercase">EXPENSE BREAKDOWN</span>
+                    <h2 class="text-xl font-black text-navy mt-0.5 mb-2">비용 항목별 구성 비중</h2>
+                    <p class="text-xs font-bold text-navy/70 mb-4">※ 차트 항목을 클릭하거나 아래 항목을 선택해 상세 금액을 확인하세요.</p>
+                    <div class="h-52 w-full">
+                        <canvas id="expenseDoughnutChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 선택 항목 인사이트 박스 -->
+                <div id="chart-insight-box" class="mt-4 p-4 rounded-2xl bg-surface border border-surface-border flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-extrabold text-pink uppercase">SELECTED ITEM</span>
+                        <p id="insight-title" class="text-sm font-black text-navy">목적사업비 (직접 프로그램·돌봄)</p>
+                    </div>
+                    <span id="insight-amount" class="font-en text-base font-black text-navy tabular-nums money-val" data-won="669450000">669,450,000원</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 인터랙티브 손익계산서(운영성과표) 명세표 -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-surface-border print-clean">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b-2 border-surface-border">
+                <div>
+                    <span class="font-en text-xs font-extrabold tracking-widest text-pink uppercase">INCOME STATEMENT LEDGER</span>
+                    <h2 class="text-2xl font-black text-navy mt-0.5">계정과목별 손익계산서 상세 내역</h2>
+                </div>
+
+                <!-- 구분 필터 탭 -->
+                <div class="no-print flex flex-wrap gap-2" role="tablist" aria-label="계정 구분 필터">
+                    <button type="button" id="filter-all" onclick="setCategoryFilter('all')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-navy text-white transition-colors">
+                        전체 (10개 과목)
+                    </button>
+                    <button type="button" id="filter-수익" onclick="setCategoryFilter('수익')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-surface text-navy hover:bg-navy-tint transition-colors">
+                        사업수익·기타수익
+                    </button>
+                    <button type="button" id="filter-비용" onclick="setCategoryFilter('비용')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-surface text-navy hover:bg-navy-tint transition-colors">
+                        목적사업비·일반관리비
+                    </button>
+                </div>
+            </div>
+
+            <!-- 검색 & 정렬 컨트롤 바 -->
+            <div class="no-print my-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="relative w-full sm:w-80">
+                    <i data-lucide="search" class="w-4 h-4 text-navy/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="ledger-search" oninput="renderLedgerTable()" placeholder="계정과목 또는 비고 검색..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface border border-surface-border text-sm font-medium focus:outline-none focus:border-pink">
+                </div>
+                <div class="flex items-center gap-2">
+                    <label for="ledger-sort" class="text-xs font-extrabold text-navy/75">정렬:</label>
+                    <select id="ledger-sort" onchange="renderLedgerTable()" class="px-3 py-2 rounded-xl bg-surface border border-surface-border text-xs sm:text-sm font-bold text-navy focus:outline-none focus:border-pink">
+                        <option value="default">계정과목 순</option>
+                        <option value="currentDesc">당기금액 높은 순</option>
+                        <option value="diffDesc">전기대비 증감액 높은 순</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 손익계산서 테이블 -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[820px]">
+                    <thead>
+                        <tr class="bg-navy text-white text-xs font-extrabold">
+                            <th class="py-3.5 px-4 rounded-tl-xl">구분</th>
+                            <th class="py-3.5 px-4">계정과목</th>
+                            <th class="py-3.5 px-4 text-right">당기 실적 (2025)</th>
+                            <th class="py-3.5 px-4 text-right">전기 실적 (2024)</th>
+                            <th class="py-3.5 px-4 text-right">전년 대비 증감</th>
+                            <th class="py-3.5 px-4 text-right">증감률</th>
+                            <th class="py-3.5 px-4 rounded-tr-xl">상세 설명 (클릭 시 메모)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ledger-tbody" class="divide-y divide-surface-border text-sm font-medium">
+                        <!-- JS로 동적 렌더링 -->
+                    </tbody>
+                    <tfoot>
+                        <tr class="bg-navy text-white font-black text-sm">
+                            <td colspan="2" class="py-4 px-4 rounded-bl-xl">당기운영차액 (총수익 - 총비용)</td>
+                            <td class="py-4 px-4 text-right font-en tabular-nums text-pink money-val" data-won="32750000" data-signed="true">+32,750,000원</td>
+                            <td class="py-4 px-4 text-right font-en tabular-nums money-val" data-won="12200000" data-signed="true">+12,200,000원</td>
+                            <td class="py-4 px-4 text-right font-en tabular-nums text-pink money-val" data-won="20550000" data-signed="true">+20,550,000원</td>
+                            <td class="py-4 px-4 text-right font-en text-pink">+168.4%</td>
+                            <td class="py-4 px-4 rounded-br-xl text-xs font-medium text-white/80">행을 클릭하면 비고 상세를 볼 수 있습니다.</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- 하단 푸터 -->
+        <footer class="bg-navy text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1 text-xs sm:text-sm text-white/85">
+                <p class="font-black text-base text-white">비영리단체 재무·회계 운영성과표 공시</p>
+                <p>작성 기준: 비영리조직 회계기준 손익계산서 | 단위 전환(원 / 만원), 필터링, 정렬 및 차트 인터랙션 지원</p>
+            </div>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-pink text-white text-xs font-extrabold shrink-0">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span>회계검증 완료</span>
+            </span>
+        </footer>
+
+    </main>
+
+    <!-- 계정 상세 메모 모달 -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-dark/70 p-4" role="dialog" aria-modal="true">
+        <div class="bg-white text-navy rounded-3xl max-w-lg w-full p-6 sm:p-8 border-2 border-navy">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-surface-border">
+                <span id="modal-category" class="px-3 py-1 rounded-full bg-pink text-white text-xs font-extrabold">구분</span>
+                <button type="button" onclick="closeDetailModal()" aria-label="닫기" class="p-2 rounded-xl bg-surface hover:bg-navy-tint text-navy">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <h3 id="modal-account-name" class="text-xl font-black text-navy mb-2">계정과목명</h3>
+            <p id="modal-account-desc" class="text-sm text-navy/80 font-medium leading-relaxed mb-5">상세 설명</p>
+            <div class="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-surface border border-surface-border text-xs">
+                <div>
+                    <span class="text-navy/60 font-bold block mb-1">당기 실적 (2025)</span>
+                    <span id="modal-current" class="font-en text-base font-black text-navy tabular-nums">0원</span>
+                </div>
+                <div>
+                    <span class="text-navy/60 font-bold block mb-1">전기 실적 (2024)</span>
+                    <span id="modal-prev" class="font-en text-base font-black text-navy/80 tabular-nums">0원</span>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button type="button" onclick="closeDetailModal()" class="px-6 py-2.5 rounded-xl bg-navy hover:bg-pink text-white text-sm font-extrabold transition-colors">
+                    확인
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // 손익계산서 계정 데이터
+        const ledgerData = [
+            { id: 1, type: '수익', name: '보조금수입 (국고·지자체)', current: 520000000, prev: 485000000, desc: '중앙정부 및 지방자치단체 공익사업 수행 보조금 정산 기준 금액입니다.' },
+            { id: 2, type: '수익', name: '후원금수입 (정기·일시)', current: 215400000, prev: 192000000, desc: 'CMS 정기후원, 기업·단체 지정후원 및 개인 후원금 합계입니다.' },
+            { id: 3, type: '수익', name: '사업수입 (프로그램·용역)', current: 96800000, prev: 89500000, desc: '교육·돌봄·복지 프로그램 참여비 및 사업 연계 수익입니다.' },
+            { id: 4, type: '수익', name: '기타수익 (이자·잡수입)', current: 13000000, prev: 11500000, desc: '정기예금 이자수익 및 기타 부대수입입니다.' },
+            { id: 5, type: '비용', name: '목적사업비 - 인건비·전문인력', current: 342800000, prev: 324000000, desc: '현장 사업 수행 및 서비스 제공 전담 인력 인건비입니다.' },
+            { id: 6, type: '비용', name: '목적사업비 - 프로그램·직접비', current: 218650000, prev: 205000000, desc: '교육·돌봄·자립지원 프로그램 재료비, 강사비 및 대상자 직접 지원비입니다.' },
+            { id: 7, type: '비용', name: '목적사업비 - 시설·운영비', current: 108000000, prev: 102000000, desc: '사업 공간 임차·공공요금·장비 유지 등 목적사업 직접 관련 경비입니다.' },
+            { id: 8, type: '비용', name: '일반관리비 - 행정인건비', current: 86500000, prev: 82500000, desc: '회계·총무·기획 등 기관 공통 관리 업무 담당 인건비입니다.' },
+            { id: 9, type: '비용', name: '일반관리비 - 사무·제세공과', current: 38200000, prev: 36800000, desc: '사무용품, 통신비, 회계감사료 및 제세공과금입니다.' },
+            { id: 10, type: '비용', name: '일반관리비 - 감가상각·기타', current: 18300000, prev: 15500000, desc: '비품·차량 감가상각비 및 기타 일반관리 비용입니다.' }
+        ];
+
+        let currentUnit = 'won';
+        let currentCategoryFilter = 'all';
+        let comparisonChartInstance = null;
+        let expenseDoughnutInstance = null;
+
+        // 금액 포맷 함수 (원 / 만원)
+        function formatMoney(amount, signed = false) {
+            let val = amount;
+            let suffix = '원';
+            if (currentUnit === 'man') {
+                val = Math.round(amount / 10000);
+                suffix = '만원';
+            }
+            const absFormatted = Math.abs(val).toLocaleString('ko-KR') + suffix;
+            if (amount < 0) return '-' + absFormatted;
+            if (signed && amount > 0) return '+' + absFormatted;
+            return absFormatted;
+        }
+
+        // 단위 전환
+        function switchUnit(unit) {
+            currentUnit = unit;
+            const btnWon = document.getElementById('btn-unit-won');
+            const btnMan = document.getElementById('btn-unit-man');
+
+            if (unit === 'won') {
+                btnWon.className = 'px-3.5 py-2 rounded-lg text-xs font-extrabold bg-pink text-white transition-colors';
+                btnMan.className = 'px-3.5 py-2 rounded-lg text-xs font-extrabold text-white/80 hover:text-white transition-colors';
+            } else {
+                btnMan.className = 'px-3.5 py-2 rounded-lg text-xs font-extrabold bg-pink text-white transition-colors';
+                btnWon.className = 'px-3.5 py-2 rounded-lg text-xs font-extrabold text-white/80 hover:text-white transition-colors';
+            }
+
+            document.querySelectorAll('.money-val').forEach(el => {
+                const raw = Number(el.getAttribute('data-won'));
+                const isSigned = el.getAttribute('data-signed') === 'true';
+                el.textContent = formatMoney(raw, isSigned);
+            });
+
+            renderLedgerTable();
+            updateChartTooltips();
+        }
+
+        // 구분 필터 설정
+        function setCategoryFilter(category) {
+            currentCategoryFilter = category;
+            ['all', '수익', '비용'].forEach(key => {
+                const btn = document.getElementById('filter-' + key);
+                if (key === category) {
+                    btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-navy text-white transition-colors';
+                } else {
+                    btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-surface text-navy hover:bg-navy-tint transition-colors';
+                }
+            });
+            renderLedgerTable();
+        }
+
+        // 손익계산서 테이블 렌더링
+        function renderLedgerTable() {
+            const tbody = document.getElementById('ledger-tbody');
+            const searchKeyword = document.getElementById('ledger-search').value.trim().toLowerCase();
+            const sortType = document.getElementById('ledger-sort').value;
+
+            let filtered = ledgerData.filter(item => {
+                const matchesType = currentCategoryFilter === 'all' || item.type === currentCategoryFilter;
+                const matchesKeyword = !searchKeyword ||
+                    item.name.toLowerCase().includes(searchKeyword) ||
+                    item.desc.toLowerCase().includes(searchKeyword);
+                return matchesType && matchesKeyword;
+            });
+
+            if (sortType === 'currentDesc') {
+                filtered.sort((a, b) => b.current - a.current);
+            } else if (sortType === 'diffDesc') {
+                filtered.sort((a, b) => (b.current - b.prev) - (a.current - a.prev));
+            }
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-navy/60 font-bold">검색 조건에 맞는 계정과목이 없습니다.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => {
+                const diff = item.current - item.prev;
+                const rate = item.prev !== 0 ? ((diff / item.prev) * 100).toFixed(1) : '0.0';
+                const badgeClass = item.type === '수익'
+                    ? 'bg-navy-tint text-navy'
+                    : 'bg-pink-tint text-pink';
+                const diffColor = diff >= 0 ? 'text-pink font-extrabold' : 'text-navy font-extrabold';
+
+                return `
+                    <tr onclick="openDetailModal(${item.id})" class="hover:bg-surface cursor-pointer transition-colors">
+                        <td class="py-3.5 px-4">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${badgeClass}">${item.type}</span>
+                        </td>
+                        <td class="py-3.5 px-4 font-bold text-navy">${item.name}</td>
+                        <td class="py-3.5 px-4 text-right font-en tabular-nums font-extrabold text-navy">${formatMoney(item.current)}</td>
+                        <td class="py-3.5 px-4 text-right font-en tabular-nums text-navy/75">${formatMoney(item.prev)}</td>
+                        <td class="py-3.5 px-4 text-right font-en tabular-nums ${diffColor}">${formatMoney(diff, true)}</td>
+                        <td class="py-3.5 px-4 text-right font-en tabular-nums ${diffColor}">${Number(rate) > 0 ? '+' + rate + '%' : rate + '%'}</td>
+                        <td class="py-3.5 px-4 text-xs text-navy/75 truncate max-w-[240px]">${item.desc}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // 상세 모달 열기/닫기
+        function openDetailModal(id) {
+            const item = ledgerData.find(d => d.id === id);
+            if (!item) return;
+            document.getElementById('modal-category').textContent = item.type;
+            document.getElementById('modal-account-name').textContent = item.name;
+            document.getElementById('modal-account-desc').textContent = item.desc;
+            document.getElementById('modal-current').textContent = formatMoney(item.current);
+            document.getElementById('modal-prev').textContent = formatMoney(item.prev);
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 비교 차트 필터 갱신
+        function updateComparisonChart(mode) {
+            ['all', 'income', 'expense'].forEach(m => {
+                const btn = document.getElementById('chart-filter-' + m);
+                btn.className = (m === mode)
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-navy text-white transition-colors'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-navy hover:bg-navy-tint transition-colors';
+            });
+
+            let subset = ledgerData;
+            if (mode === 'income') subset = ledgerData.filter(d => d.type === '수익');
+            if (mode === 'expense') subset = ledgerData.filter(d => d.type === '비용');
+
+            comparisonChartInstance.data.labels = subset.map(d => d.name.split(' (')[0]);
+            comparisonChartInstance.data.datasets[0].data = subset.map(d => d.current);
+            comparisonChartInstance.data.datasets[1].data = subset.map(d => d.prev);
+            comparisonChartInstance.update();
+        }
+
+        function updateChartTooltips() {
+            if (comparisonChartInstance) comparisonChartInstance.update();
+            if (expenseDoughnutInstance) expenseDoughnutInstance.update();
+        }
+
+        // 차트 초기화
+        window.addEventListener('DOMContentLoaded', () => {
+            renderLedgerTable();
+
+            const compCtx = document.getElementById('comparisonChart').getContext('2d');
+            comparisonChartInstance = new Chart(compCtx, {
+                type: 'bar',
+                data: {
+                    labels: ledgerData.map(d => d.name.split(' (')[0]),
+                    datasets: [
+                        {
+                            label: '당기 실적 (2025)',
+                            data: ledgerData.map(d => d.current),
+                            backgroundColor: '#0F2544',
+                            borderRadius: 6
+                        },
+                        {
+                            label: '전기 실적 (2024)',
+                            data: ledgerData.map(d => d.prev),
+                            backgroundColor: '#E84A7F',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: { family: '"Noto Sans KR", sans-serif', weight: '700', size: 12 },
+                                color: '#0F2544'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` ${ctx.dataset.label}: ${formatMoney(ctx.parsed.y)}`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                font: { family: '"Noto Sans KR", sans-serif', weight: '700', size: 10 },
+                                color: '#0F2544'
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                font: { family: '"Inter", sans-serif', weight: '600', size: 11 },
+                                color: '#0F2544',
+                                callback: v => (v / 100000000).toFixed(1) + '억'
+                            }
+                        }
+                    }
+                }
+            });
+
+            const expenseGroups = [
+                { label: '목적사업비 - 인건비', amount: 342800000 },
+                { label: '목적사업비 - 프로그램·직접비', amount: 218650000 },
+                { label: '목적사업비 - 시설·운영비', amount: 108000000 },
+                { label: '일반관리비 합계', amount: 143000000 }
+            ];
+
+            const doughCtx = document.getElementById('expenseDoughnutChart').getContext('2d');
+            expenseDoughnutInstance = new Chart(doughCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: expenseGroups.map(g => g.label),
+                    datasets: [{
+                        data: expenseGroups.map(g => g.amount),
+                        backgroundColor: ['#0F2544', '#E84A7F', '#3B66A3', '#F49BB8'],
+                        borderWidth: 3,
+                        borderColor: '#FFFFFF'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    onClick: (_, elements) => {
+                        if (elements && elements.length > 0) {
+                            const idx = elements[0].index;
+                            const picked = expenseGroups[idx];
+                            document.getElementById('insight-title').textContent = picked.label;
+                            const amtEl = document.getElementById('insight-amount');
+                            amtEl.setAttribute('data-won', picked.amount);
+                            amtEl.textContent = formatMoney(picked.amount);
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                font: { family: '"Noto Sans KR", sans-serif', weight: '700', size: 11 },
+                                color: '#0F2544',
+                                boxWidth: 12,
+                                padding: 10
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` ${ctx.label}: ${formatMoney(ctx.parsed)}`
+                            }
+                        }
+                    }
+                }
+            });
+
+            document.getElementById('detail-modal').addEventListener('click', e => {
+                if (e.target.id === 'detail-modal') closeDetailModal();
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') closeDetailModal();
+            });
+        });
+    </script>
+</body>
+</html>
